@@ -30,9 +30,9 @@ void Init_Config_Info(SysInfo_t *info)
 
     // 初始化网络配置信息
     NetConfig_t net_info = {
-        .ip   = {192, 168, 1, 100},
+        .ip   = {192, 168, 114, 200},
         .mask = {255, 255, 255, 0},
-        .gw   = {192, 168, 1, 1},
+        .gw   = {192, 168, 114, 1},
         .port = 0x2538,
     };
     memcpy(&(info->net_cfg), &net_info, sizeof(NetConfig_t));
