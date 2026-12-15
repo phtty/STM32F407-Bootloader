@@ -138,7 +138,7 @@ int main(void)
         // 首先校验Config Info自身的CRC32
         uint32_t calc_cfg_crc = HAL_CRC_Calculate(&hcrc, (uint32_t *)pConfig, (sizeof(SysInfo_t) - sizeof(pConfig->config_crc)) / 4);
 
-        if ((pConfig->magic == CONFIG_MAGIC) && (calc_cfg_crc == pConfig->config_crc)) {
+        if ((pConfig->magic == CONFIG_RECORD_MAGIC) && (calc_cfg_crc == pConfig->config_crc)) {
             do {
                 // 先判断升级状态机，状态机有误则直接进recovery
                 if (pConfig->update_sta != updated) { // 升级未完成，需要进recovery处理
