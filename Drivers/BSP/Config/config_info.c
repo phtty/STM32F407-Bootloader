@@ -39,6 +39,11 @@ void Init_Config_Info(SysInfo_t *info)
 
     info->role = role_master; // 默认主卡；从卡由 main app 进入 Recovery 前改写
 
+    // 初始化工厂配置（与 Recovery/main app 默认值一致）
+    memset(info->factory_cfg.program_code, '0', sizeof(info->factory_cfg.program_code));
+    info->factory_cfg.max_brightness = 7U;
+    info->factory_cfg.reserved       = 0U;
+
     // 计算config info的crc校验值
     info->config_crc = HAL_CRC_Calculate(&hcrc, (uint32_t *)info, (sizeof(SysInfo_t) - sizeof(info->config_crc)) / 4);
 
@@ -97,7 +102,8 @@ HAL_StatusTypeDef EraseConfigInfo(void)
  */
 HAL_StatusTypeDef WriteConfigInfo(SysInfo_t *info)
 {
-    _Static_assert(sizeof(SysInfo_t) == 40, "SysInfo_t must be 40 bytes");
+    _Static_assert(sizeof(SysInfo_t) == 52, "SysInfo_t must be 52 bytes");
+    _Static_assert(sizeof(FactoryCfg_t) == 12, "FactoryCfg_t must be 12 bytes");
 
     HAL_StatusTypeDef status = HAL_ERROR;
 

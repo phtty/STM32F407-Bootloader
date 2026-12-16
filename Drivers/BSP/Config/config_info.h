@@ -12,7 +12,7 @@
 #define ADDR_RECOVERY_APP  0x08008000
 #define ADDR_MAIN_APP      0x08040000
 
-#define CONFIG_MAGIC       0x0d000721
+#define CONFIG_MAGIC       0x0d000721 /* 0x00 查询握手魔数与 IAP 配置记录魔数统一使用 */
 
 // 网络配置
 __attribute__((aligned(4))) typedef struct {
@@ -34,13 +34,21 @@ typedef enum {
     role_slave  = 1, // 从卡：只应答内部 485
 } CardRole_t;
 
-// 应该定义在0x08004000，共 40 字节
+// 工厂协议配置（并入 IAP 记录，12 字节）
+__attribute__((aligned(4))) typedef struct {
+    char    program_code[10]; // 程序编码（10 个可见 ASCII）
+    uint8_t max_brightness;   // 最大亮度 0~7
+    uint8_t reserved;         // 对齐保留，固定为 0
+} FactoryCfg_t;
+
+// 应该定义在0x08004000，共 52 字节（v2 布局，与 Recovery/main app 一致）
 __attribute__((aligned(4))) typedef struct {
     uint32_t magic;      // 魔数，判断配置区是否有效
     uint32_t update_sta; // 升级状态机
     FWInfo_t app_info;   // main_app状态（8 字节）
     NetConfig_t net_cfg; // 网络配置（16 字节）
     uint32_t role;       // 卡角色，取值见 CardRole_t
+    FactoryCfg_t factory_cfg; // 工厂配置（12 字节）
     uint32_t config_crc; // 本结构体自身的校验
 } SysInfo_t;
 
